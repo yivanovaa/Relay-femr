@@ -69,3 +69,4 @@ Thank you to everyone who has contributed to fEMR's design and implementation:
 * [Moe M. Aung](https://github.com/KrakenMInitials)
 * [Joshua Cavender](https://github.com/j-cavender)
 * [Brendan Donovan](https://github.com/BrendannnD)
+* [Yun Waddy Oo](https://github.com/Yun2828)
