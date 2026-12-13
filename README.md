@@ -28,6 +28,22 @@ fEMR is a fast EMR solution for remote clinics who depend on speed and ease of u
 ### Contributing
 For more information on contributing, please see the CONTRIBUTING.md file. For details regarding installation and deployment, continue reading.
 
+### Kit identity
+
+Each fEMR installation has a persistent kit identity used to namespace exported FHIR resource IDs. The identity is initialized automatically when the application starts.
+
+During startup, fEMR:
+
+1. Loads the existing identity from the `kit_identity` database table, if one exists.
+2. If no identity exists and the `KIT_ID` environment variable contains a valid UUID, saves that configured identity to the database.
+3. If no identity exists and the `KIT_ID` environment variable is unset or blank, generates a random UUID and saves it to the database.
+
+The stored identity is reused on later startups, ensuring that FHIR resource IDs remain associated with the same kit. An invalid `KIT_ID` value causes initialization to fail, while an existing database identity takes precedence over the environment variable.
+
+The kit identity is also used in FHIR resource IDs and in the upload path for S3 database backups when S3 backup uploading is enabled.
+
+The `kit_identity` table is created automatically by database evolution `129.sql`, and identity initialization runs automatically when the application starts.
+
 ### CI
 This repo uses GitHub Actions workflows for continuous integration; see the [Actions tab in GitHub](https://github.com/FEMR/femr/actions). The Scala CI workflow runs `sbt test` whenever code is pushed or a pull request is made to the main branch. When a pull request is submitted to master, a Docker image is built for testing purposes. On a successful merge with master, the docker image will be published to [dockerhub](https://hub.docker.com/r/teamfemrdev/teamfemr).
 
