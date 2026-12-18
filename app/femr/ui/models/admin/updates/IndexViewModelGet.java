@@ -5,8 +5,13 @@ import java.util.stream.Collectors;
 
 import femr.data.models.core.IKitIdentity;
 import femr.data.models.core.ILanguageCode;
+import org.joda.time.format.DateTimeFormat;
+import org.joda.time.format.DateTimeFormatter;
 
 public class IndexViewModelGet {
+
+    private static final DateTimeFormatter KIT_IDENTITY_DATE_FORMATTER =
+            DateTimeFormat.forPattern("MMM d, yyyy 'at' h:mm a");
 
     private ArrayList<ILanguageCode> languages;
     private Map<String, String> networkStatus;
@@ -32,6 +37,12 @@ public class IndexViewModelGet {
     }
     public IKitIdentity getKitIdentity() {
         return kitIdentity;
+    }
+    public String getKitIdentityCreatedAtFormatted() {
+        if (kitIdentity == null || kitIdentity.getCreatedAt() == null) {
+            return "—";
+        }
+        return KIT_IDENTITY_DATE_FORMATTER.print(kitIdentity.getCreatedAt());
     }
     public boolean isUpdateAvailable(){
         return this.isUpdateAvailable;
