@@ -3,6 +3,7 @@ package femr.ui.models.admin.updates;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import femr.data.models.core.IKitIdentity;
 import femr.data.models.core.ILanguageCode;
 
 public class IndexViewModelGet {
@@ -11,6 +12,7 @@ public class IndexViewModelGet {
     private Map<String, String> networkStatus;
     private Map<String, String> databaseStatus;
     private Map<String, String> kitStatus;
+    private IKitIdentity kitIdentity;
     private boolean isUpdateAvailable;
 
     public IndexViewModelGet(){
@@ -27,6 +29,9 @@ public class IndexViewModelGet {
     }
     public Map<String, String> getKitStatus() {
         return kitStatus;
+    }
+    public IKitIdentity getKitIdentity() {
+        return kitIdentity;
     }
     public boolean isUpdateAvailable(){
         return this.isUpdateAvailable;
@@ -50,6 +55,9 @@ public class IndexViewModelGet {
     }
     public void setKitStatus(String name, String value){
         kitStatus.put(name, value);
+    }
+    public void setKitIdentity(IKitIdentity kitIdentity){
+        this.kitIdentity = kitIdentity;
     }
     public void setLanguages(ILanguageCode lang){ languages.add(lang); }
 

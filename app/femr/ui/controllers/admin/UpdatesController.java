@@ -21,6 +21,7 @@ package femr.ui.controllers.admin;
 import com.google.inject.Inject;
 import controllers.AssetsFinder;
 import femr.business.services.core.ISessionService;
+import femr.business.services.core.IKitIdentityService;
 import femr.business.services.core.IUpdatesService;
 import femr.common.dtos.CurrentUser;
 import femr.common.dtos.ServiceResponse;
@@ -50,6 +51,7 @@ public class UpdatesController extends Controller {
     private final AssetsFinder assetsFinder;
     private final FormFactory formFactory;
     private ISessionService sessionService;
+    private IKitIdentityService kitIdentityService;
     private IUpdatesService updatesService;
 
     private List<String> messages;
@@ -58,11 +60,13 @@ public class UpdatesController extends Controller {
     public UpdatesController(AssetsFinder assetsFinder,
                              FormFactory formFactory,
                              ISessionService sessionService,
+                             IKitIdentityService kitIdentityService,
                              IUpdatesService updatesService) {
 
         this.assetsFinder = assetsFinder;
         this.formFactory = formFactory;
         this.sessionService = sessionService;
+        this.kitIdentityService = kitIdentityService;
         this.updatesService = updatesService;
         this.messages = new ArrayList<>();
     }
@@ -70,6 +74,7 @@ public class UpdatesController extends Controller {
     public Result manageGet() {
         CurrentUser currentUser = sessionService.retrieveCurrentUserSession();
         IndexViewModelGet indexViewModel = new IndexViewModelGet();
+        indexViewModel.setKitIdentity(kitIdentityService.getIdentity());
 
         ServiceResponse<List<? extends INetworkStatus>> networkStatusesResponse = updatesService.retrieveNetworkStatuses();
         if (networkStatusesResponse.hasErrors()) {

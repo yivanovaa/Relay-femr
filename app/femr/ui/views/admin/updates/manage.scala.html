@@ -231,6 +231,34 @@
                 }
             </article>
         </div>
+
+        @if(viewModel.getKitIdentity != null) {
+            <article class="admin-card admin-card--kit-identity">
+                <div class="admin-card__header">
+                    <div>
+                        <h3 class="admin-card__title">Kit Identity</h3>
+                        <p class="admin-card__description">A persistent identifier for this FEMR installation.</p>
+                    </div>
+                    <span class="admin-status admin-status--success">Persisted</span>
+                </div>
+                <div class="admin-card__body">
+                    <dl class="admin-key-value-list admin-key-value-list--metrics">
+                        <div class="admin-key-value-list__item">
+                            <dt class="admin-key-value-list__label">Kit ID</dt>
+                            <dd class="admin-key-value-list__value" style="font-family: monospace; word-break: break-all;">@viewModel.getKitIdentity.getKitId</dd>
+                        </div>
+                        <div class="admin-key-value-list__item">
+                            <dt class="admin-key-value-list__label">Initialized from</dt>
+                            <dd class="admin-key-value-list__value">@viewModel.getKitIdentity.getSource</dd>
+                        </div>
+                        <div class="admin-key-value-list__item">
+                            <dt class="admin-key-value-list__label">Created</dt>
+                            <dd class="admin-key-value-list__value">@viewModel.getKitIdentity.getCreatedAt</dd>
+                        </div>
+                    </dl>
+                </div>
+            </article>
+        }
     </section>
 
     <section class="admin-section">
